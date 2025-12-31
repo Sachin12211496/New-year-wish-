@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026: The New Era | Sachin Kumar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@400;600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #020205;
+            --pink: #ff007f;
+            --orange: #ffcc00;
+            --cyan: #00f2ff;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #050515 0%, #000000 100%);
+        }
+
+        /* Fireworks Layer */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Permanent Footer Credit (Hamesha ke liye likha aaye) */
+        .permanent-footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 1000; /* Sabse upar */
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sachin-glow {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--pink), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            animation: animateGlow 3s linear infinite;
+        }
+
+        @keyframes animateGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* --- HD CLEAN TYPOGRAPHY --- */
+        .hero-text { text-align: center; }
+
+        .h-top {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 15vw, 6rem);
+            background: linear-gradient(to bottom, #fff 40%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: -15px;
+        }
+
+        .h-mid {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3.5rem, 18vw, 7.5rem);
+            background: linear-gradient(to right, var(--pink), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 0.9;
+        }
+
+        .h-bot {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(6rem, 25vw, 13rem);
+            background: linear-gradient(to bottom, var(--cyan), #0055ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 242, 255, 0.4));
+        }
+
+        /* --- WIDE GLASS BOX (BETTER WORDS) --- */
+        .wide-box {
+            width: 100%;
+            max-width: 95%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .wide-box h2 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(90deg, #fff, var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .wide-box p {
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            line-height: 1.8;
+            color: #d1d1d1;
+        }
+
+        .highlight-text {
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        .scroll-hint {
+            margin-top: 30px;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: rgba(255,255,255,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <section>
+        <div class="hero-text">
+            <h1 class="h-top">Happy</h1>
+            <h1 class="h-mid">New Year</h1>
+            <h1 class="h-bot">2026</h1>
+        </div>
+        <div class="scroll-hint">SCROLL DOWN</div>
+    </section>
+
+    <section>
+        <div class="wide-box">
+            <h2>✨ Unfold Your Destiny</h2>
+            <p>"Yeh saal ek nayi kitab hai jisme pichle panno ki dhool nahi, balki aane wale kal ki chamak hai. Har pal ko ek <span class="highlight-text">behtareen mauka</span> samjhein."</p>
+            <p style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                May 2026 ignite the <span class="highlight-text">Infinite Potential</span> within you. 🥂
+            </p>
+        </div>
+    </section>
+
+    <div class="permanent-footer">
+        <span class="made-by" style="color:#666; font-size: 10px; display: block; margin-bottom: 2px;">DESIGNED & BUILT BY</span>
+        <div class="sachin-glow">SACHIN KUMAR</div>
+    </div>
+
+    <script>
+        // --- REALISTIC & SMOOTH FIREWORKS ---
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let rockets = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.opacity = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+            }
+            update() {
+                this.vx *= 0.96; this.vy *= 0.96; this.vy += 0.05; // gravity
+                this.x += this.vx; this.y += this.vy;
+                this.opacity -= this.decay;
+                return this.opacity > 0;
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class Rocket {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height * 0.5);
+                this.color = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                this.speed = 7;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    this.explode();
+                    return false;
+                }
+                return true;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            explode() {
+                const count = window.innerWidth < 600 ? 50 : 100;
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.04) rockets.push(new Rocket());
+            rockets = rockets.filter(r => { r.draw(); return r.update(); });
+            particles = particles.filter(p => { p.draw(); return p.update(); });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Tap on mobile to shoot
+        window.addEventListener('touchstart', (e) => {
+            const r = new Rocket();
+            r.x = e.touches[0].clientX;
+            r.targetY = e.touches[0].clientY;
+            rockets.push(r);
+        });
+    </script>
+</body>
+</html>
